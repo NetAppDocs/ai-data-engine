@@ -27,7 +27,7 @@ IMPORTANT: If your cluster nodes or the installer host reach the internet only t
 * Your Kubernetes cluster meets the multi-node prerequisites described in link:multi-node-prerequisites.html[AIDE multi-node deployment prerequisites] and link:aide-requirements.html[AIDE requirements].
 * The `aide` namespace exists on the cluster before you run the install command.
 * The nodes that schedule AI Data Engine workloads have the node labels described in link:multi-node-prerequisites.html#node-labels[Node labels].
-* A configured StorageClass (default name: `aide-sc`) is available on the cluster and used for AIDE's stateful backing services.
+* A configured StorageClass (default name: `aide-sc`) is available on the cluster and used for the stateful backing services in AIDE.
 
 *Storage and NetApp Console*
 
@@ -72,4 +72,4 @@ NOTE: Installation takes about 30 minutes to complete. Timeouts and retries migh
 If the deployment doesn't complete, verify that the node CPUs support x86-64-v3. Refer to link:aide-requirements.html#cpu-not-supported[Recover from an unsupported CPU].
 
 .Result
-Your AI Data Engine multi-node deployment is deployed and connected to NetApp Console. You can now link:../data-sources/connect-data-source.html[connect a data source] to start scanning.
+Your AI Data Engine multi-node deployment is installed and connected to NetApp Console. You can now link:../data-sources/connect-data-source.html[connect a data source] to start scanning.

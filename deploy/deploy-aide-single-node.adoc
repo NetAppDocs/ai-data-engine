@@ -2,7 +2,7 @@
 sidebar: sidebar
 permalink: deploy/deploy-aide-single-node.html
 keywords: deploy, install, single-node, single node, wizard, NetApp Console, deployment wizard, onboarding
-summary: Deploy AIDE as a single-node deployment from NetApp Console using the deployment wizard.
+summary: "Deploy AI Data Engine on a single node from NetApp Console, select a configuration size, and run the install command on the target host."
 ---
 = Deploy AI Data Engine as a single-node deployment
 :icons: font
