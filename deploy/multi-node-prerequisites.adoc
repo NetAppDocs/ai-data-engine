@@ -48,6 +48,10 @@ At startup, the installer runs `kubectl config current-context` and `kubectl clu
 
 Complete these steps on every node that schedules AI Data Engine workloads.
 
+=== CPU
+
+Every node must support x86-64-v3. To verify, refer to link:aide-requirements.html#verify-cpu[Verify x86-64-v3 support]. If the nodes are VMware VMs, also follow link:aide-requirements.html#vmware-compatibility[VMware VM compatibility].
+
 === Kernel version
 
 Linux kernel 5.3 or later is recommended for the `nconnect` NFS mount option, which provides the throughput that the shared configuration volume requires. For distributions and versions that meet this recommendation, see the Linux kernel guidance in link:aide-requirements.html#multi-node-requirements[AIDE requirements]. To check the kernel version, run `uname -r`.
