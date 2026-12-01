@@ -2,7 +2,7 @@
 sidebar: sidebar
 permalink: deploy/deploy-aide-single-node.html
 keywords: deploy, install, single-node, single node, wizard, NetApp Console, deployment wizard, onboarding
-summary: "Deploy AI Data Engine on a single node from NetApp Console, select a configuration size, and run the install command on the target host."
+summary: Deploy AIDE as a single-node deployment from NetApp Console using the deployment wizard.
 ---
 = Deploy AI Data Engine as a single-node deployment
 :icons: font
@@ -54,8 +54,6 @@ NOTE: Installation takes about 45 minutes to complete. Timeouts and retries are 
 The installer detects the IP address of the node that runs the AI Data Engine NGINX ingress and asks you to confirm it. Press Enter to keep the address shown, or type a different address. Use an address that can be reached from outside the VM. Do not enter the Console agent address.
 
 . Monitor the progress screen until the success screen appears and confirms that the AIDE installation is complete.
-+
-If the deployment doesn't complete, verify that the VM CPU supports x86-64-v3. Refer to link:aide-requirements.html#cpu-not-supported[Recover from an unsupported CPU].
 
 .Result
 AI Data Engine is deployed and connected to NetApp Console. You can now link:../data-sources/connect-data-source.html[connect a data source] to start scanning.
