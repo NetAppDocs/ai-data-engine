@@ -11,7 +11,7 @@ summary: Prepare a Linux VM for an AIDE single-node deployment by verifying acce
 [.lead]
 For an AI Data Engine (AIDE) single-node deployment, you provide a Linux VM. The installer installs k3s, uses local hostPath storage for the AIDE config volume, and configures kernel parameters, host directories, and the Kubernetes resources. Prepare the VM by verifying access and tools, free disk space, firewall rules, and operating system packages before you run the install command.
 
-Your VM must meet the requirements in the following sections before you run the install command. For VM sizing, supported operating systems, and network ports, see link:aide-requirements.html[AIDE requirements].
+Your VM must meet the requirements in the following sections before you run the install command. For VM sizing, CPU, supported operating systems, and network ports, see link:aide-requirements.html[AIDE requirements].
 
 == Access and tools
 
@@ -19,11 +19,6 @@ Your VM must meet the requirements in the following sections before you run the 
 * The target host has bash 4.0 or later, curl, and tar available. macOS is not supported because it ships with bash 3.2.
 * If curl or tar is not installed, install them with `dnf install curl tar` on RHEL-based distributions or `apt-get install curl tar` on Ubuntu.
 * The installer automatically downloads and bootstraps `k3s`, `helm`, `kubectl`, and `jq`. You don't need to install these tools on the VM. The installer always downloads its own copy of `kubectl` to `/opt/netapp/aide/.aide-installer-tools` and doesn't add it to your `PATH`.
-
-== CPU and VM compatibility
-
-* The VM CPU supports x86-64-v3. To verify, refer to link:aide-requirements.html#verify-cpu[Verify x86-64-v3 support].
-* On VMware, the VM compatibility is ESXi 8.0 and later, and EVC doesn't mask x86-64-v3 features. Refer to link:aide-requirements.html#vmware-compatibility[VMware VM compatibility].
 
 == Storage type
 

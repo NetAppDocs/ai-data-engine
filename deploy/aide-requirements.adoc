@@ -311,9 +311,9 @@ AI Data Engine supports only the distributions and versions listed in this table
 [[cpu-requirements]]
 == CPU requirements
 
-The host CPU, or the virtual CPU that a VM exposes, must support the x86-64-v3 microarchitecture level. This level requires AVX, AVX2, BMI1, BMI2, FMA, F16C, LZCNT (`abm`), MOVBE, and XSAVE. In general, this means Intel Haswell or later, or AMD Excavator or Zen and later.
+Verify CPU support before you install. The installer doesn't check the CPU.
 
-The installer prerequisite checks don't detect an unsupported CPU. If the CPU doesn't support x86-64-v3, the installation fails and no message warns you beforehand. Refer to <<cpu-not-supported,Recover from an unsupported CPU>>.
+The host CPU, or the virtual CPU that a VM exposes, must support the x86-64-v3 microarchitecture level. This level requires AVX, AVX2, BMI1, BMI2, FMA, F16C, LZCNT (`abm`), MOVBE, and XSAVE. In general, this means Intel Haswell or later, or AMD Excavator or Zen and later.
 
 [[verify-cpu]]
 === Verify x86-64-v3 support
@@ -346,24 +346,6 @@ On VMware vSphere, an old VM compatibility (virtual hardware) version can hide r
 
 * Set the VM compatibility to ESXi 8.0 and later.
 * Make sure that the cluster or per-VM EVC mode doesn't mask x86-64-v3 features. The per-VM EVC setting is available only at hardware version 14 and later.
-
-[[cpu-not-supported]]
-=== Recover from an unsupported CPU
-
-If the CPU doesn't support x86-64-v3, you might see the following symptoms:
-
-* The installation stops at the Helm components step.
-* The `logstash-0` pod is in CrashLoopBackOff, and the operator circuit breaker trips on `aide-component-logstash`.
-* NetApp Console shows only "The AI Data Engine deployment couldn't be completed".
-* The Logstash container log shows `Fatal glibc error: CPU does not support x86-64-v3`.
-
-.Steps
-. On the host, run the first check in <<verify-cpu,Verify x86-64-v3 support>>. If the output lists only `x86-64-v2` as supported, the CPU is the cause.
-. If the host is a VMware VM, power off the VM.
-. Upgrade the VM compatibility to ESXi 8.0 and later, and make sure that EVC doesn't mask x86-64-v3 features.
-. Power on the VM and confirm that the output now shows `x86-64-v3 (supported, searched)`.
-. Remove the interrupted installation.
-. Run the installation again from NetApp Console.
 
 == AIDE single-node deployment requirements
 

@@ -11,7 +11,7 @@ summary: Prepare your Kubernetes cluster, installer host, nodes, NFS server, and
 [.lead]
 For an AI Data Engine (AIDE) multi-node deployment, you bring your own Kubernetes cluster. The installer deploys AI Data Engine onto your existing cluster and doesn't provision or manage it. Prepare the cluster, nodes, storage, and installer host before you run the install command.
 
-Your environment must meet the requirements in the following sections before you run the install command. For node sizing, supported Kubernetes versions, and network ports, see link:aide-requirements.html[AIDE requirements].
+Your environment must meet the requirements in the following sections before you run the install command. For node sizing, CPU, supported Kubernetes versions, and network ports, see link:aide-requirements.html[AIDE requirements].
 
 == Installer host
 
@@ -47,10 +47,6 @@ At startup, the installer runs `kubectl config current-context` and `kubectl clu
 == Node preparation
 
 Complete these steps on every node that schedules AI Data Engine workloads.
-
-=== CPU
-
-Every node must support x86-64-v3. To verify, refer to link:aide-requirements.html#verify-cpu[Verify x86-64-v3 support]. If the nodes are VMware VMs, also follow link:aide-requirements.html#vmware-compatibility[VMware VM compatibility].
 
 === Kernel version
 
@@ -230,7 +226,7 @@ NOTE: If a node has a taint that AI Data Engine pods don't tolerate, the pods st
 kubectl taint node <node-name> netapp.com/aide=true:NoSchedule
 ----
 +
-Other pods can't schedule on the node. AI Data Engine pods tolerate the taint.
+Non-AI Data Engine pods can't schedule on the node. AI Data Engine pods tolerate the taint.
 
 . If the nodes have other taints, add the `--extra-toleration` parameter to the end of the install command, after the last existing parameter. Repeat the parameter for each additional taint.
 +
@@ -277,7 +273,7 @@ On managed Kubernetes platforms, the disk type provisioned by the StorageClass m
 [[aks-requirements]]
 === AKS
 
-An AKS cluster must also meet the requirements in this section.
+In addition to the preceding requirements, an AKS cluster must meet the following requirements.
 
 The node VM size must support the disk type that the StorageClass provisions. Azure premium disks (`Premium_LRS`, `Premium_ZRS`, and `PremiumV2_LRS`) attach only to premium-capable VM sizes, which have an `s` in the SKU, such as `Standard_D16s_v5`. If the VM size doesn't support the provisioned disk, the pod is scheduled but the volume attach fails with a `FailedAttachVolume` error.
 
