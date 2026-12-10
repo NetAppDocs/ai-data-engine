@@ -11,7 +11,7 @@ summary: Prepare your Kubernetes cluster, installer host, nodes, NFS server, and
 [.lead]
 For an AI Data Engine (AIDE) multi-node deployment, you bring your own Kubernetes cluster. The installer deploys AI Data Engine onto your existing cluster and doesn't provision or manage it. Prepare the cluster, nodes, storage, and installer host before you run the install command.
 
-Your environment must meet the requirements in the following sections before you run the install command. For node sizing, supported Kubernetes versions, and network ports, see link:aide-requirements.html[AIDE requirements].
+Your environment must meet the requirements in the following sections before you run the install command. For node sizing, CPU, supported Kubernetes versions, and network ports, see link:aide-requirements.html[AIDE requirements].
 
 == Installer host
 

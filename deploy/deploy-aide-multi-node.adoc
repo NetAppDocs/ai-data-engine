@@ -27,7 +27,7 @@ IMPORTANT: If your cluster nodes or the installer host reach the internet only t
 * Your Kubernetes cluster meets the multi-node prerequisites described in link:multi-node-prerequisites.html[AIDE multi-node deployment prerequisites] and link:aide-requirements.html[AIDE requirements].
 * The `aide` namespace exists on the cluster before you run the install command.
 * The nodes that schedule AI Data Engine workloads have the node labels described in link:multi-node-prerequisites.html#node-labels[Node labels].
-* A configured StorageClass (default name: `aide-sc`) is available on the cluster and used for AIDE's stateful backing services.
+* A configured StorageClass (default name: `aide-sc`) is available on the cluster and used for the stateful backing services in AIDE.
 
 *Storage and NetApp Console*
 

@@ -11,7 +11,7 @@ summary: Prepare a Linux VM for an AIDE single-node deployment by verifying acce
 [.lead]
 For an AI Data Engine (AIDE) single-node deployment, you provide a Linux VM. The installer installs k3s, uses local hostPath storage for the AIDE config volume, and configures kernel parameters, host directories, and the Kubernetes resources. Prepare the VM by verifying access and tools, free disk space, firewall rules, and operating system packages before you run the install command.
 
-Your VM must meet the requirements in the following sections before you run the install command. For VM sizing, supported operating systems, and network ports, see link:aide-requirements.html[AIDE requirements].
+Your VM must meet the requirements in the following sections before you run the install command. For VM sizing, CPU, supported operating systems, and network ports, see link:aide-requirements.html[AIDE requirements].
 
 == Access and tools
 
